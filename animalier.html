@@ -4,63 +4,229 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Photographie animalière — Clément Langevin</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="Logotete.png">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root { --fond:#f4efe6; --texte:#2b2a25; --vert:#3d5a40; --doux:#8a8474; }
+  :root { --nuit:#10160f; --brume:#e6e4d6; --mousse:#9aa58a; --ambre:#d9a45b; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:'Inter',sans-serif; font-weight:300; background:var(--fond); color:var(--texte); }
-  header { text-align:center; padding:70px 20px 40px; }
-  .retour { display:inline-block; margin-bottom:40px; color:var(--doux); text-decoration:none; font-size:.85rem; letter-spacing:1px; }
-  .retour:hover { color:var(--vert); }
-  h1 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(2.4rem,6vw,4.2rem); color:var(--vert); }
-  header p { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:var(--doux); margin-top:10px; }
-  .galerie { columns:3 300px; column-gap:18px; padding:20px 5vw 80px; max-width:1500px; margin:auto; }
-  figure { break-inside:avoid; margin-bottom:18px; cursor:pointer; overflow:hidden; border-radius:4px; background:#e6dfd2; }
-  figure img { width:100%; display:block; transition:transform .6s ease; }
-  figure:hover img { transform:scale(1.04); }
-  figcaption { padding:12px 14px; }
-  figcaption strong { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; display:block; }
-  figcaption span { font-size:.78rem; color:var(--doux); }
-  .vide { text-align:center; color:var(--doux); padding:60px; }
-  #visionneuse { position:fixed; inset:0; background:rgba(20,22,18,.94); display:none; align-items:center; justify-content:center; z-index:10; cursor:zoom-out; }
-  #visionneuse.ouvert { display:flex; }
-  #visionneuse img { max-width:92vw; max-height:92vh; }
+  body { font-family:'Inter',sans-serif; font-weight:300; background:var(--nuit); color:var(--brume); overflow-x:hidden; }
+  body.bloque { overflow:hidden; }
+  button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+  a:focus-visible, button:focus-visible { outline:2px solid var(--ambre); outline-offset:4px; }
+
+  /* ---------- ACCUEIL : LES JUMELLES ---------- */
+  .affut {
+    --x:68%; --y:42%; --r:clamp(100px,17vw,240px);
+    position:relative; height:100vh; height:100svh; overflow:hidden;
+    background:radial-gradient(circle at 70% 35%, #34432f, var(--nuit) 70%);
+  }
+  .affut img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .affut .floue { filter:blur(9px) brightness(.35) saturate(.6); transform:scale(1.05); }
+  .affut .nette { clip-path:circle(var(--r) at var(--x) var(--y)); }
+  .anneau {
+    position:absolute; left:var(--x); top:var(--y);
+    width:calc(var(--r) * 2); height:calc(var(--r) * 2);
+    transform:translate(-50%,-50%); border-radius:50%;
+    border:1px solid rgba(230,228,214,.55);
+    box-shadow:0 0 0 10px rgba(16,22,15,.35); pointer-events:none;
+  }
+  .affut::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(transparent 50%, var(--nuit));
+  }
+  .retour { position:absolute; z-index:3; top:28px; left:5vw; color:var(--brume); text-decoration:none; font-size:.9rem; }
+  .retour:hover { color:var(--ambre); }
+  .titre { position:absolute; z-index:2; left:5vw; right:5vw; bottom:9vh; pointer-events:none; }
+  h1 { font-family:'Fraunces',serif; font-weight:300; font-size:clamp(2.6rem,7.5vw,6.5rem); line-height:1; }
+  .titre p { margin-top:18px; color:var(--mousse); font-size:1.05rem; }
+
+  /* ---------- GALERIE ---------- */
+  .galerie {
+    display:grid; grid-template-columns:repeat(12,1fr); gap:90px 40px; align-items:center;
+    max-width:1500px; margin:auto; padding:110px 5vw 140px;
+  }
+  figure { grid-column:span 5; }
+  figure:nth-child(4n+1), figure:nth-child(4n) { grid-column:span 7; }
+  .viseur { position:relative; display:block; width:100%; cursor:zoom-in; }
+  .viseur img {
+    width:100%; display:block; opacity:.25; filter:blur(14px);
+    transition:filter 1.1s ease, opacity 1.1s ease;
+  }
+  figure.net .viseur img { opacity:1; filter:none; }
+  .viseur::after {
+    content:""; position:absolute; inset:0; opacity:0; pointer-events:none;
+    --c:var(--brume);
+    background:
+      linear-gradient(var(--c),var(--c)) 0 0/26px 2px, linear-gradient(var(--c),var(--c)) 0 0/2px 26px,
+      linear-gradient(var(--c),var(--c)) 100% 0/26px 2px, linear-gradient(var(--c),var(--c)) 100% 0/2px 26px,
+      linear-gradient(var(--c),var(--c)) 0 100%/26px 2px, linear-gradient(var(--c),var(--c)) 0 100%/2px 26px,
+      linear-gradient(var(--c),var(--c)) 100% 100%/26px 2px, linear-gradient(var(--c),var(--c)) 100% 100%/2px 26px;
+    background-repeat:no-repeat;
+    transition:inset .35s ease, opacity .35s ease;
+  }
+  .viseur:hover::after, .viseur:focus-visible::after { inset:22px; opacity:1; }
+  figcaption { padding-top:16px; }
+  figcaption strong { display:block; font-family:'Fraunces',serif; font-weight:400; font-size:1.5rem; }
+  figcaption span { display:block; margin-top:4px; color:var(--mousse); font-size:.88rem; }
+  .vide { grid-column:1/-1; text-align:center; color:var(--mousse); }
+
+  /* ---------- PLEIN ÉCRAN ---------- */
+  #visio { position:fixed; inset:0; z-index:10; display:none; background:#090d08; }
+  #visio.ouvert { display:grid; grid-template-rows:1fr auto; }
+  #visio .scene { min-height:0; display:flex; align-items:center; justify-content:center; padding:64px 5vw 10px; }
+  #visio img { max-width:100%; max-height:100%; object-fit:contain; }
+  .barre { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:16px 5vw 24px; }
+  .barre strong { font-family:'Fraunces',serif; font-weight:400; font-size:1.25rem; }
+  .barre span { display:block; color:var(--mousse); font-size:.85rem; margin-top:2px; }
+  .fleches { white-space:nowrap; }
+  .fleches button { font-size:1.6rem; padding:6px 14px; }
+  #fermer { position:absolute; top:14px; right:4vw; font-size:1.4rem; padding:10px; }
+  #visio button:hover { color:var(--ambre); }
+
+  @media (max-width:760px) {
+    .galerie { display:block; padding-top:60px; }
+    figure { margin-bottom:60px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .viseur img, .viseur::after { transition:none; }
+  }
 </style>
 </head>
 <body>
-<header>
+
+<header class="affut" id="affut">
   <a class="retour" href="index.html">← Retour au site</a>
-  <h1>Photographie animalière</h1>
-  <p>Rencontres sauvages, à pas feutrés</p>
+  <div class="titre">
+    <h1>Photographie animalière</h1>
+    <p>Rencontres sauvages, à pas feutrés</p>
+  </div>
 </header>
 
 <main class="galerie" id="galerie"></main>
-<div id="visionneuse"><img alt=""></div>
+
+<div id="visio" role="dialog" aria-modal="true" aria-label="Photo en plein écran">
+  <div class="scene"><img id="grande" alt=""></div>
+  <div class="barre">
+    <div><strong id="v-titre"></strong><span id="v-infos"></span></div>
+    <div class="fleches">
+      <button id="prec" aria-label="Photo précédente">←</button>
+      <button id="suiv" aria-label="Photo suivante">→</button>
+    </div>
+  </div>
+  <button id="fermer" aria-label="Fermer">✕</button>
+</div>
 
 <script>
-  const galerie = document.getElementById('galerie');
-  const visio = document.getElementById('visionneuse');
+  const $ = id => document.getElementById(id);
+  const affut = $('affut'), galerie = $('galerie'), visio = $('visio');
+  let photos = [], actuelle = 0, dernierBouton = null;
+  const infos = p => [p.lieu, p.date].filter(Boolean).join(', ');
 
-  fetch('photos.json?v=' + Date.now())
-    .then(r => r.json())
-    .then(data => {
-      const photos = data.photos || [];
-      if (!photos.length) {
-        galerie.outerHTML = '<p class="vide">Les premières photos arrivent bientôt.</p>';
-        return;
-      }
-      photos.forEach(p => {
-        const fig = document.createElement('figure');
-        const infos = [p.lieu, p.date].filter(Boolean).join(' · ');
-        fig.innerHTML = `<img src="${p.image}" alt="${p.titre || ''}" loading="lazy">
-          <figcaption><strong>${p.titre || ''}</strong><span>${infos}</span></figcaption>`;
-        fig.onclick = () => { visio.querySelector('img').src = p.image; visio.classList.add('ouvert'); };
-        galerie.appendChild(fig);
-      });
+  function creer(balise, texte) {
+    const el = document.createElement(balise);
+    if (texte) el.textContent = texte;
+    return el;
+  }
+  function message(texte) {
+    const p = creer('p', texte);
+    p.className = 'vide';
+    galerie.replaceChildren(p);
+  }
+
+  // ---------- JUMELLES ----------
+  function installerJumelles(src) {
+    const anneau = creer('div');
+    anneau.className = 'anneau';
+    const images = ['floue', 'nette'].map(classe => {
+      const img = creer('img');
+      img.src = src; img.alt = ''; img.className = classe;
+      return img;
     });
+    affut.prepend(...images, anneau);
+    const viser = e => {
+      const r = affut.getBoundingClientRect();
+      affut.style.setProperty('--x', (e.clientX - r.left) + 'px');
+      affut.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    };
+    affut.addEventListener('pointermove', viser);
+    affut.addEventListener('pointerdown', viser);
+  }
 
-  visio.onclick = () => visio.classList.remove('ouvert');
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') visio.classList.remove('ouvert'); });
+  // ---------- MISE AU POINT AU DÉFILEMENT ----------
+  const observateur = new IntersectionObserver(entrees => {
+    entrees.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('net'); observateur.unobserve(e.target); }
+    });
+  }, { threshold: .2 });
+
+  // ---------- CHARGEMENT ----------
+  fetch('photos.json?v=' + Date.now())
+    .then(r => { if (!r.ok) throw new Error(); return r.json(); })
+    .then(data => {
+      photos = (data.photos || []).filter(p => p.image);
+      if (!photos.length) return message('Les premières photos arrivent bientôt.');
+      installerJumelles(photos[0].image);
+      photos.forEach((p, i) => {
+        const fig = creer('figure'), bouton = creer('button'), img = creer('img'), legende = creer('figcaption');
+        bouton.className = 'viseur';
+        bouton.setAttribute('aria-label', 'Agrandir : ' + (p.titre || 'photo'));
+        img.src = p.image; img.alt = p.titre || '';
+        if (i > 1) img.loading = 'lazy';
+        bouton.append(img);
+        bouton.onclick = () => ouvrir(i, bouton);
+        legende.append(creer('strong', p.titre), creer('span', infos(p)));
+        fig.append(bouton, legende);
+        galerie.append(fig);
+        observateur.observe(fig);
+      });
+    })
+    .catch(() => message('Impossible de charger les photos. Rechargez la page.'));
+
+  // ---------- PLEIN ÉCRAN ----------
+  function montrer(i) {
+    actuelle = (i + photos.length) % photos.length;
+    const p = photos[actuelle];
+    $('grande').src = p.image;
+    $('grande').alt = p.titre || '';
+    $('v-titre').textContent = p.titre || '';
+    $('v-infos').textContent = infos(p);
+  }
+  function ouvrir(i, bouton) {
+    dernierBouton = bouton;
+    montrer(i);
+    visio.classList.add('ouvert');
+    document.body.classList.add('bloque');
+    history.pushState({ photo: true }, '');
+    $('fermer').focus();
+  }
+  const fermer = () => history.back();
+  window.addEventListener('popstate', () => {
+    visio.classList.remove('ouvert');
+    document.body.classList.remove('bloque');
+    if (dernierBouton) dernierBouton.focus({ preventScroll: true });
+  });
+
+  $('fermer').onclick = fermer;
+  $('prec').onclick = () => montrer(actuelle - 1);
+  $('suiv').onclick = () => montrer(actuelle + 1);
+  visio.querySelector('.scene').onclick = e => { if (e.target.id !== 'grande') fermer(); };
+  document.addEventListener('keydown', e => {
+    if (!visio.classList.contains('ouvert')) return;
+    if (e.key === 'Escape') fermer();
+    if (e.key === 'ArrowLeft') montrer(actuelle - 1);
+    if (e.key === 'ArrowRight') montrer(actuelle + 1);
+  });
+
+  let departX = 0;
+  visio.addEventListener('touchstart', e => { departX = e.touches[0].clientX; }, { passive: true });
+  visio.addEventListener('touchend', e => {
+    const d = e.changedTouches[0].clientX - departX;
+    if (Math.abs(d) > 60) montrer(actuelle + (d < 0 ? 1 : -1));
+  });
+
+  // ---------- PROTECTION SIMPLE DES PHOTOS ----------
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => e.preventDefault());
 </script>
 </body>
 </html>
