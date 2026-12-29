@@ -1,6 +1,11 @@
 {
   "photos": [
     {
+      "image": "/images/uploads/rouge-gorge-3.jpg",
+      "titre": "Mésange à longue queu",
+      "date": "2026"
+    },
+    {
       "image": "/images/uploads/martin-pecheur-2.jpg",
       "titre": "Martin pêcheur",
       "date": "2026"
@@ -8,11 +13,6 @@
     {
       "image": "/images/uploads/héron-etang.jpg",
       "titre": "Héron cendré",
-      "date": "2026"
-    },
-    {
-      "image": "/images/uploads/rouge-gorge-3.jpg",
-      "titre": "Mésange à longue queu",
       "date": "2026"
     },
     {
