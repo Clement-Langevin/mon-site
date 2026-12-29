@@ -3,31 +3,43 @@
     {
       "image": "/images/uploads/rouge-gorge-3.jpg",
       "titre": "Mésange à longue queu",
-      "date": "2026"
+      "date": "2026",
+      "lieu": "France"
     },
     {
       "image": "/images/uploads/martin-pecheur-2.jpg",
       "titre": "Martin pêcheur",
-      "date": "2026"
+      "date": "2026",
+      "lieu": "France"
     },
     {
       "image": "/images/uploads/héron-etang.jpg",
       "titre": "Héron cendré",
-      "date": "2026"
+      "date": "2026",
+      "lieu": "France"
     },
     {
       "image": "/images/uploads/rouge-queu.jpg",
       "titre": "Rouge queu",
-      "date": "2026"
+      "date": "2026",
+      "lieu": "France"
     },
     {
-      "image": "/images/uploads/buse-comune.jpg",
-      "titre": "Buse commune",
-      "date": "2026"
+      "image": "/images/uploads/whatsapp-image-2026-12-29-at-20.30.35-1-.jpeg",
+      "titre": "Macaque japonais",
+      "date": "2026",
+      "lieu": "Japon"
     },
     {
       "image": "/images/uploads/cygne-bourget.jpg",
       "titre": "Cygne",
+      "date": "2026",
+      "lieu": "France"
+    },
+    {
+      "image": "/images/uploads/whatsapp-image-2026-12-29-at-20.30.35.jpeg",
+      "titre": "Macaque japonais",
+      "lieu": "Japon",
       "date": "2026"
     }
   ]
