@@ -1,1 +1,9 @@
-{ "photos": [] }
+{
+  "photos": [
+    {
+      "image": "/images/uploads/martin-pecheur-2.jpg",
+      "titre": "Martin pêcheur",
+      "date": "2026"
+    }
+  ]
+}
