@@ -14,31 +14,35 @@
   button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
   a:focus-visible, button:focus-visible { outline:2px solid var(--ambre); outline-offset:4px; }
 
-  /* ---------- ACCUEIL : LES JUMELLES ---------- */
+  /* ---------- ACCUEIL : LES HAUTES HERBES ---------- */
   .affut {
-    --x:68%; --y:42%; --r:clamp(100px,17vw,240px);
     position:relative; height:100vh; height:100svh; overflow:hidden;
     background:radial-gradient(circle at 70% 35%, #34432f, var(--nuit) 70%);
   }
-  .affut img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .affut .floue { filter:blur(9px) brightness(.35) saturate(.6); transform:scale(1.05); }
-  .affut .nette { clip-path:circle(var(--r) at var(--x) var(--y)); }
-  .anneau {
-    position:absolute; left:var(--x); top:var(--y);
-    width:calc(var(--r) * 2); height:calc(var(--r) * 2);
-    transform:translate(-50%,-50%); border-radius:50%;
-    border:1px solid rgba(230,228,214,.55);
-    box-shadow:0 0 0 10px rgba(16,22,15,.35); pointer-events:none;
+  .affut img {
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+    filter:brightness(.4); transform:scale(1.1);
+    transition:transform 4s ease-out, filter 3s ease-out;
   }
+  .affut.ouvert img { filter:none; transform:none; }
   .affut::after {
     content:""; position:absolute; inset:0; pointer-events:none;
-    background:linear-gradient(transparent 50%, var(--nuit));
+    background:linear-gradient(transparent 45%, var(--nuit));
   }
-  .retour { position:absolute; z-index:3; top:28px; left:5vw; color:var(--brume); text-decoration:none; font-size:.9rem; }
+  .herbes { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .herbes g { transition:transform 3.2s cubic-bezier(.6,0,.2,1); }
+  .affut.ouvert .gauche { transform:translateX(-340px); }
+  .affut.ouvert .droite { transform:translateX(340px); }
+  .herbes path {
+    transform-box:fill-box; transform-origin:50% 100%;
+    animation:vent 5s ease-in-out infinite alternate;
+  }
+  @keyframes vent { from { transform:rotate(-1.5deg); } to { transform:rotate(2deg); } }
+  .retour { position:absolute; z-index:3; top:28px; left:5vw; color:var(--brume); text-decoration:none; font-size:.9rem; text-shadow:0 1px 8px #000; }
   .retour:hover { color:var(--ambre); }
   .titre { position:absolute; z-index:2; left:5vw; right:5vw; bottom:9vh; pointer-events:none; }
   h1 { font-family:'Fraunces',serif; font-weight:300; font-size:clamp(2.6rem,7.5vw,6.5rem); line-height:1; }
-  .titre p { margin-top:18px; color:var(--mousse); font-size:1.05rem; }
+  .titre p { margin-top:18px; color:var(--brume); font-size:1.05rem; }
 
   /* ---------- GALERIE ---------- */
   .galerie {
@@ -88,7 +92,8 @@
     figure { margin-bottom:60px; }
   }
   @media (prefers-reduced-motion:reduce) {
-    .viseur img, .viseur::after { transition:none; }
+    .viseur img, .viseur::after, .affut img, .herbes g { transition:none; }
+    .herbes path { animation:none; }
   }
 </style>
 </head>
@@ -98,7 +103,7 @@
   <a class="retour" href="index.html">← Retour au site</a>
   <div class="titre">
     <h1>Photographie animalière</h1>
-    <p>Rencontres sauvages, à pas feutrés</p>
+    <p>Mes rencontre animalière</p>
   </div>
 </header>
 
@@ -133,23 +138,36 @@
     galerie.replaceChildren(p);
   }
 
-  // ---------- JUMELLES ----------
-  function installerJumelles(src) {
-    const anneau = creer('div');
-    anneau.className = 'anneau';
-    const images = ['floue', 'nette'].map(classe => {
-      const img = creer('img');
-      img.src = src; img.alt = ''; img.className = classe;
-      return img;
-    });
-    affut.prepend(...images, anneau);
-    const viser = e => {
-      const r = affut.getBoundingClientRect();
-      affut.style.setProperty('--x', (e.clientX - r.left) + 'px');
-      affut.style.setProperty('--y', (e.clientY - r.top) + 'px');
-    };
-    affut.addEventListener('pointermove', viser);
-    affut.addEventListener('pointerdown', viser);
+  // ---------- HAUTES HERBES ----------
+  function installerHerbes(src) {
+    const hasard = (min, max) => min + Math.random() * (max - min);
+    const couleurs = ['#0b100a', '#10160f', '#182016', '#1f2a1b'];
+
+    function brins(nombre, x1, x2, h1, h2) {
+      let chemins = '';
+      for (let i = 0; i < nombre; i++) {
+        const x = x1 + (x2 - x1) * (i + Math.random()) / nombre;
+        const l = hasard(7, 15), h = 620 - hasard(h1, h2), p = hasard(-70, 70);
+        const milieu = (620 + h) / 2;
+        chemins += `<path fill="${couleurs[i % couleurs.length]}"
+          style="animation-delay:-${hasard(0, 10)}s;animation-duration:${hasard(4, 7)}s"
+          d="M${x - l} 620 Q${x - l / 2} ${milieu} ${x + p} ${h} Q${x + l} ${milieu} ${x + l} 620Z"/>`;
+      }
+      return chemins;
+    }
+
+    const img = creer('img');
+    img.alt = '';
+    img.onload = () => setTimeout(() => affut.classList.add('ouvert'), 700);
+    img.src = src;
+
+    affut.insertAdjacentHTML('afterbegin', `
+      <svg class="herbes" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <g class="gauche">${brins(50, -20, 510, 330, 640)}</g>
+        <g class="droite">${brins(50, 490, 1020, 330, 640)}</g>
+        <g>${brins(45, -10, 1010, 50, 150)}</g>
+      </svg>`);
+    affut.prepend(img);
   }
 
   // ---------- MISE AU POINT AU DÉFILEMENT ----------
@@ -165,7 +183,7 @@
     .then(data => {
       photos = (data.photos || []).filter(p => p.image);
       if (!photos.length) return message('Les premières photos arrivent bientôt.');
-      installerJumelles(photos[0].image);
+      installerHerbes(photos[0].image);
       photos.forEach((p, i) => {
         const fig = creer('figure'), bouton = creer('button'), img = creer('img'), legende = creer('figcaption');
         bouton.className = 'viseur';
