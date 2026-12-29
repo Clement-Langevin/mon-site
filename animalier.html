@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photographie animalière — Clément Langevin</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --fond:#f4efe6; --texte:#2b2a25; --vert:#3d5a40; --doux:#8a8474; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Inter',sans-serif; font-weight:300; background:var(--fond); color:var(--texte); }
+  header { text-align:center; padding:70px 20px 40px; }
+  .retour { display:inline-block; margin-bottom:40px; color:var(--doux); text-decoration:none; font-size:.85rem; letter-spacing:1px; }
+  .retour:hover { color:var(--vert); }
+  h1 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(2.4rem,6vw,4.2rem); color:var(--vert); }
+  header p { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.2rem; color:var(--doux); margin-top:10px; }
+  .galerie { columns:3 300px; column-gap:18px; padding:20px 5vw 80px; max-width:1500px; margin:auto; }
+  figure { break-inside:avoid; margin-bottom:18px; cursor:pointer; overflow:hidden; border-radius:4px; background:#e6dfd2; }
+  figure img { width:100%; display:block; transition:transform .6s ease; }
+  figure:hover img { transform:scale(1.04); }
+  figcaption { padding:12px 14px; }
+  figcaption strong { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-weight:600; display:block; }
+  figcaption span { font-size:.78rem; color:var(--doux); }
+  .vide { text-align:center; color:var(--doux); padding:60px; }
+  #visionneuse { position:fixed; inset:0; background:rgba(20,22,18,.94); display:none; align-items:center; justify-content:center; z-index:10; cursor:zoom-out; }
+  #visionneuse.ouvert { display:flex; }
+  #visionneuse img { max-width:92vw; max-height:92vh; }
+</style>
+</head>
+<body>
+<header>
+  <a class="retour" href="index.html">← Retour au site</a>
+  <h1>Photographie animalière</h1>
+  <p>Rencontres sauvages, à pas feutrés</p>
+</header>
+
+<main class="galerie" id="galerie"></main>
+<div id="visionneuse"><img alt=""></div>
+
+<script>
+  const galerie = document.getElementById('galerie');
+  const visio = document.getElementById('visionneuse');
+
+  fetch('photos.json?v=' + Date.now())
+    .then(r => r.json())
+    .then(data => {
+      const photos = data.photos || [];
+      if (!photos.length) {
+        galerie.outerHTML = '<p class="vide">Les premières photos arrivent bientôt.</p>';
+        return;
+      }
+      photos.forEach(p => {
+        const fig = document.createElement('figure');
+        const infos = [p.lieu, p.date].filter(Boolean).join(' · ');
+        fig.innerHTML = `<img src="${p.image}" alt="${p.titre || ''}" loading="lazy">
+          <figcaption><strong>${p.titre || ''}</strong><span>${infos}</span></figcaption>`;
+        fig.onclick = () => { visio.querySelector('img').src = p.image; visio.classList.add('ouvert'); };
+        galerie.appendChild(fig);
+      });
+    });
+
+  visio.onclick = () => visio.classList.remove('ouvert');
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') visio.classList.remove('ouvert'); });
+</script>
+</body>
+</html>
