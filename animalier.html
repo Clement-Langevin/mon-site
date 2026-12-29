@@ -14,30 +14,16 @@
   button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
   a:focus-visible, button:focus-visible { outline:2px solid var(--ambre); outline-offset:4px; }
 
-  /* ---------- ACCUEIL : LES HAUTES HERBES ---------- */
+  /* ---------- ACCUEIL ---------- */
   .affut {
     position:relative; height:100vh; height:100svh; overflow:hidden;
     background:radial-gradient(circle at 70% 35%, #34432f, var(--nuit) 70%);
   }
-  .affut img {
-    position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-    filter:brightness(.4); transform:scale(1.1);
-    transition:transform 4s ease-out, filter 3s ease-out;
-  }
-  .affut.ouvert img { filter:none; transform:none; }
+  .affut img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   .affut::after {
     content:""; position:absolute; inset:0; pointer-events:none;
     background:linear-gradient(transparent 45%, var(--nuit));
   }
-  .herbes { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-  .herbes g { transition:transform 3.2s cubic-bezier(.6,0,.2,1); }
-  .affut.ouvert .gauche { transform:translateX(-340px); }
-  .affut.ouvert .droite { transform:translateX(340px); }
-  .herbes path {
-    transform-box:fill-box; transform-origin:50% 100%;
-    animation:vent 5s ease-in-out infinite alternate;
-  }
-  @keyframes vent { from { transform:rotate(-1.5deg); } to { transform:rotate(2deg); } }
   .retour { position:absolute; z-index:3; top:28px; left:5vw; color:var(--brume); text-decoration:none; font-size:.9rem; text-shadow:0 1px 8px #000; }
   .retour:hover { color:var(--ambre); }
   .titre { position:absolute; z-index:2; left:5vw; right:5vw; bottom:9vh; pointer-events:none; }
@@ -52,13 +38,9 @@
   figure { grid-column:span 5; }
   figure:nth-child(4n+1), figure:nth-child(4n) { grid-column:span 7; }
   .viseur { position:relative; display:block; width:100%; cursor:zoom-in; }
-  .viseur img {
-    width:100%; display:block; opacity:.25; filter:blur(14px);
-    transition:filter 1.1s ease, opacity 1.1s ease;
-  }
-  figure.net .viseur img { opacity:1; filter:none; }
+  .viseur img { width:100%; display:block; }
   .viseur::after {
-    content:""; position:absolute; inset:0; opacity:0; pointer-events:none;
+    content:""; position:absolute; inset:22px; opacity:0; pointer-events:none;
     --c:var(--brume);
     background:
       linear-gradient(var(--c),var(--c)) 0 0/26px 2px, linear-gradient(var(--c),var(--c)) 0 0/2px 26px,
@@ -66,9 +48,8 @@
       linear-gradient(var(--c),var(--c)) 0 100%/26px 2px, linear-gradient(var(--c),var(--c)) 0 100%/2px 26px,
       linear-gradient(var(--c),var(--c)) 100% 100%/26px 2px, linear-gradient(var(--c),var(--c)) 100% 100%/2px 26px;
     background-repeat:no-repeat;
-    transition:inset .35s ease, opacity .35s ease;
   }
-  .viseur:hover::after, .viseur:focus-visible::after { inset:22px; opacity:1; }
+  .viseur:hover::after, .viseur:focus-visible::after { opacity:1; }
   figcaption { padding-top:16px; }
   figcaption strong { display:block; font-family:'Fraunces',serif; font-weight:400; font-size:1.5rem; }
   figcaption span { display:block; margin-top:4px; color:var(--mousse); font-size:.88rem; }
@@ -76,7 +57,7 @@
 
   /* ---------- PLEIN ÉCRAN ---------- */
   #visio { position:fixed; inset:0; z-index:10; display:none; background:#090d08; }
-  #visio.ouvert { display:grid; grid-template-rows:1fr auto; }
+  #visio.ouvert { display:grid; grid-template-rows:minmax(0,1fr) auto; }
   #visio .scene { min-height:0; display:flex; align-items:center; justify-content:center; padding:64px 5vw 10px; }
   #visio img { max-width:100%; max-height:100%; object-fit:contain; }
   .barre { display:flex; justify-content:space-between; align-items:center; gap:20px; padding:16px 5vw 24px; }
@@ -90,10 +71,6 @@
   @media (max-width:760px) {
     .galerie { display:block; padding-top:60px; }
     figure { margin-bottom:60px; }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    .viseur img, .viseur::after, .affut img, .herbes g { transition:none; }
-    .herbes path { animation:none; }
   }
 </style>
 </head>
@@ -138,64 +115,29 @@
     galerie.replaceChildren(p);
   }
 
-  // ---------- HAUTES HERBES ----------
-  function installerHerbes(src) {
-    const hasard = (min, max) => min + Math.random() * (max - min);
-    const couleurs = ['#0b100a', '#10160f', '#182016', '#1f2a1b'];
-
-    function brins(nombre, x1, x2, h1, h2) {
-      let chemins = '';
-      for (let i = 0; i < nombre; i++) {
-        const x = x1 + (x2 - x1) * (i + Math.random()) / nombre;
-        const l = hasard(7, 15), h = 620 - hasard(h1, h2), p = hasard(-70, 70);
-        const milieu = (620 + h) / 2;
-        chemins += `<path fill="${couleurs[i % couleurs.length]}"
-          style="animation-delay:-${hasard(0, 10)}s;animation-duration:${hasard(4, 7)}s"
-          d="M${x - l} 620 Q${x - l / 2} ${milieu} ${x + p} ${h} Q${x + l} ${milieu} ${x + l} 620Z"/>`;
-      }
-      return chemins;
-    }
-
-    const img = creer('img');
-    img.alt = '';
-    img.onload = () => setTimeout(() => affut.classList.add('ouvert'), 700);
-    img.src = src;
-
-    affut.insertAdjacentHTML('afterbegin', `
-      <svg class="herbes" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-        <g class="gauche">${brins(50, -20, 510, 330, 640)}</g>
-        <g class="droite">${brins(50, 490, 1020, 330, 640)}</g>
-        <g>${brins(45, -10, 1010, 50, 150)}</g>
-      </svg>`);
-    affut.prepend(img);
-  }
-
-  // ---------- MISE AU POINT AU DÉFILEMENT ----------
-  const observateur = new IntersectionObserver(entrees => {
-    entrees.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('net'); observateur.unobserve(e.target); }
-    });
-  }, { threshold: .2 });
-
   // ---------- CHARGEMENT ----------
   fetch('photos.json?v=' + Date.now())
     .then(r => { if (!r.ok) throw new Error(); return r.json(); })
     .then(data => {
       photos = (data.photos || []).filter(p => p.image);
       if (!photos.length) return message('Les premières photos arrivent bientôt.');
-      installerHerbes(photos[0].image);
+
+      const fond = creer('img');
+      fond.alt = '';
+      fond.src = photos[0].image;
+      affut.prepend(fond);
+
       photos.forEach((p, i) => {
         const fig = creer('figure'), bouton = creer('button'), img = creer('img'), legende = creer('figcaption');
         bouton.className = 'viseur';
         bouton.setAttribute('aria-label', 'Agrandir : ' + (p.titre || 'photo'));
-        img.src = p.image; img.alt = p.titre || '';
         if (i > 1) img.loading = 'lazy';
+        img.src = p.image; img.alt = p.titre || '';
         bouton.append(img);
         bouton.onclick = () => ouvrir(i, bouton);
         legende.append(creer('strong', p.titre), creer('span', infos(p)));
         fig.append(bouton, legende);
         galerie.append(fig);
-        observateur.observe(fig);
       });
     })
     .catch(() => message('Impossible de charger les photos. Rechargez la page.'));
