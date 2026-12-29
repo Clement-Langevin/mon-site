@@ -41,3 +41,19 @@ collections:
                 min: 0
                 max: 100
                 hint: "0 = haut, 50 = centre, 100 = bas"
+
+  - name: "animalier"
+    label: "Photographie animalière"
+    files:
+      - name: "photos"
+        label: "Mes photos animalières"
+        file: "photos.json"
+        fields:
+          - label: "Photos"
+            name: "photos"
+            widget: "list"
+            fields:
+              - { label: "Photo", name: "image", widget: "image" }
+              - { label: "Espèce / Titre", name: "titre", widget: "string" }
+              - { label: "Lieu", name: "lieu", widget: "string", required: false }
+              - { label: "Date", name: "date", widget: "string", required: false }
