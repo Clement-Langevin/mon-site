@@ -41,6 +41,12 @@
       "titre": "Cygne",
       "date": "2026",
       "lieu": "France"
+    },
+    {
+      "image": "/images/uploads/buse-comune.jpg",
+      "titre": "Buse commune",
+      "lieu": "France",
+      "date": "2026"
     }
   ]
 }
